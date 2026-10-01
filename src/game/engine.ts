@@ -205,7 +205,7 @@ export function doMove(s0: S, to: string, now: number): S {
     }
     // beetles hop
     const next: Ents = {};
-    for (const key in ents) if (ents[key] !== "beetle") next[key] = ents[key];
+    for (const key in ents) if (ents[key] !== "beetle") next[key] = ents[key]!;
     for (const key in ents) if (ents[key] === "beetle") {
       const p = unk(key);
       const opts = KNIGHT.map(([a, b]) => ({ r: p.r + a, c: p.c + b }))
