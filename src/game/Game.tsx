@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { QueenIcon } from "./QueenIcon";
 import {
-  LEVELS, WORLDS, N, k, doMove, guardAttacks, hiveTick, initLevel, knightAttacks, queenMoves, royalRay,
+  LEVELS, WORLDS, getLevel, N, k, doMove, guardAttacks, hiveTick, initLevel, knightAttacks, queenMoves, royalRay,
   type Kind, type S,
 } from "./engine";
 
@@ -35,9 +35,10 @@ export function Game() {
       return () => clearInterval(id);
     }
     if (s.world === 2) {
-      const id = setInterval(() => setS((p) => (p ? hiveTick(p) : p)), LEVELS[s.level].speed);
+      const id = setInterval(() => setS((p) => (p ? hiveTick(p) : p)), getLevel(s.level).speed);
       return () => clearInterval(id);
     }
+    return undefined;
   }, [s?.level, s?.status, s?.world, screen]);
 
   useEffect(() => {
@@ -128,7 +129,7 @@ function MapScreen({ prog, onPick, onBack }: { prog: Progress; onPick: (l: numbe
 function Play({ s, onMove, onRay, onRetry, onNext, onMap, isLast }: {
   s: S; onMove: (k: string) => void; onRay: () => void; onRetry: () => void; onNext: () => void; onMap: () => void; isLast: boolean;
 }) {
-  const L = LEVELS[s.level];
+  const L = getLevel(s.level);
   const W = WORLDS[s.world];
   const legal = useMemo(() => new Set(queenMoves(s.q, s.ents)), [s.q, s.ents]);
   const danger = useMemo(

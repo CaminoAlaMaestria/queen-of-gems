@@ -6,15 +6,16 @@ export type World = 0 | 1 | 2;
 
 export const k = (r: number, c: number) => `${r},${c}`;
 export const unk = (s: string): Pos => {
-  const [r, c] = s.split(",").map(Number);
+  const [r = 0, c = 0] = s.split(",").map(Number);
   return { r, c };
 };
 const inB = (r: number, c: number) => r >= 0 && c >= 0 && r < N && c < N;
 
-export const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+type V = [number, number];
+export const DIRS: V[] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const ROOK = DIRS.slice(0, 4);
 const BISHOP = DIRS.slice(4);
-const KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
+const KNIGHT: V[] = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 
 const CAPTURABLE: Record<Kind, boolean> = {
   root: false, pond: false, dew: true, pest: true, beetle: true, gem: true, rook: true, bishop: true, wasp: true,
@@ -38,6 +39,7 @@ export const WORLDS = [
   { id: "hive", name: "Asedio en la Colmena", sub: "Defensa por oleadas", emoji: "🐝" },
 ] as const;
 
+export const getLevel = (i: number): Level => LEVELS[i] ?? LEVELS[0]!;
 export const LEVELS: Level[] = [
   { world: 0, name: "Senderos rectos", tip: "La Dama se desliza por filas y columnas tantas casillas como quiera. Recoge todas las gotas de rocío 💧.", dew: 6, pests: 0, roots: 4, beetles: 0, time: 60 },
   { world: 0, name: "Diagonales en flor", tip: "¡También en diagonal! 8 direcciones, distancia ilimitada. Para comer, termina el movimiento sobre la pieza. Encadena capturas rápidas para combos.", dew: 6, pests: 4, roots: 7, beetles: 0, time: 60 },
@@ -128,7 +130,7 @@ function emptySpot(ents: Ents, avoid: Set<string>): string {
 }
 
 export function initLevel(level: number): S {
-  const L = LEVELS[level];
+  const L = getLevel(level);
   for (let attempt = 0; attempt < 200; attempt++) {
     const ents: Ents = {};
     const q = { r: rand(N), c: rand(N) };
@@ -183,7 +185,7 @@ function scoreCapture(s: S, kind: Kind, now: number): S {
 export function doMove(s0: S, to: string, now: number): S {
   if (s0.status !== "playing") return s0;
   if (!queenMoves(s0.q, s0.ents).includes(to)) return s0;
-  const L = LEVELS[s0.level];
+  const L = getLevel(s0.level);
   const captured = s0.ents[to];
   const ents = { ...s0.ents };
   delete ents[to];
@@ -208,7 +210,7 @@ export function doMove(s0: S, to: string, now: number): S {
       const p = unk(key);
       const opts = KNIGHT.map(([a, b]) => ({ r: p.r + a, c: p.c + b }))
         .filter((o) => inB(o.r, o.c) && !next[k(o.r, o.c)] && !(o.r === q.r && o.c === q.c));
-      const o = Math.random() < 0.6 && opts.length ? opts[rand(opts.length)] : p;
+      const o = (Math.random() < 0.6 && opts[rand(opts.length)]) || p;
       next[next[k(o.r, o.c)] ? key : k(o.r, o.c)] = "beetle";
     }
     s.ents = next;
@@ -264,7 +266,7 @@ export function royalRay(s: S, now: number): S {
 
 export function hiveTick(s0: S): S {
   if (s0.status !== "playing" || s0.world !== 2) return s0;
-  const L = LEVELS[s0.level];
+  const L = getLevel(s0.level);
   let s: S = { ...s0, tickN: s0.tickN + 1 };
   if (s.pause > 0) {
     s.pause--;
