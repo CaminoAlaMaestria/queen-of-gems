@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { QueenIcon } from "./QueenIcon";
+import { QrReward } from "./QrReward";
 import {
   LEVELS, WORLDS, getLevel, N, k, doMove, guardAttacks, hiveTick, initLevel, knightAttacks, queenMoves, royalRay,
   type Kind, type S,
@@ -122,6 +123,17 @@ function MapScreen({ prog, onPick, onBack }: { prog: Progress; onPick: (l: numbe
           </section>
         ))}
       </div>
+      <section className="mt-10">
+        <h2 className="font-display mb-1 text-2xl text-primary">Mis mejoras de Dama</h2>
+        <p className="mb-4 text-sm text-muted-foreground">Cada nivel superado da un QR con una mejora mayor para la Dama. Cópialo o descárgalo para usarlo en Chess Club Manager.</p>
+        {Object.keys(prog.best).length === 0 ? (
+          <p className="text-sm text-muted-foreground">Supera tu primer nivel para conseguir tu primera mejora.</p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {Object.keys(prog.best).map(Number).sort((a, b) => a - b).map((lv) => <QrReward key={lv} level={lv} />)}
+          </div>
+        )}
+      </section>
     </main>
   );
 }
@@ -178,10 +190,11 @@ function Play({ s, onMove, onRay, onRetry, onNext, onMap, isLast }: {
             </div>
           )}
           {s.status !== "playing" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background/85 p-6 text-center backdrop-blur-sm">
-              <QueenIcon className="h-24 w-24" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 overflow-auto bg-background/90 p-6 text-center backdrop-blur-sm">
+              {s.status !== "won" && <QueenIcon className="h-24 w-24" />}
               <h2 className="font-display text-4xl text-primary">{s.status === "won" ? "¡NIVEL SUPERADO!" : "¡JAQUE!"}</h2>
               <p className="font-display text-2xl">{s.score} pts</p>
+              {s.status === "won" && <QrReward level={s.level} compact />}
               {s.status === "lost" && <p className="text-muted-foreground">Inténtalo de nuevo: busca casillas seguras y encadena capturas.</p>}
               <div className="flex gap-3">
                 <button onClick={onRetry} className="rounded-full border border-border px-5 py-2">Reintentar</button>

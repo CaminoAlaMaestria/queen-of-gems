@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Level rewards are QR codes encoding a JSON payload (app "dama-rush", piece "dama", gain, code) built in src/game/QrReward.tsx; keep the payload format stable because the Chess Club Manager app reads it.
