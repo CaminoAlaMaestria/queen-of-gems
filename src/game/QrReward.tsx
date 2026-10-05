@@ -48,7 +48,7 @@ export function QrReward({ level, compact }: { level: number; compact?: boolean 
   return (
     <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-3 text-center">
       <p className="font-display text-xs tracking-widest text-accent">
-        MEJORA DAMA · FUERZA {p.fuerza} · {TIER_NAMES[p.fuerza].toUpperCase()}
+        MEJORA DAMA · FUERZA {p.fuerza} · {(TIER_NAMES[p.fuerza] ?? "Real").toUpperCase()}
       </p>
       <p className="text-sm">
         Hasta +{GAIN[p.fuerza]} en Dama · Nivel {n}: {getLevel(level).name}
