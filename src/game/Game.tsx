@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { QueenIcon } from "./QueenIcon";
 import { QrReward } from "./QrReward";
