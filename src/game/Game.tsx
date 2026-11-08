@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { QueenIcon } from "./QueenIcon";
 import { QrReward } from "./QrReward";
@@ -93,6 +94,10 @@ function Home({ onPlay }: { onPlay: () => void }) {
       <button onClick={onPlay} className="font-display rounded-full bg-primary px-10 py-4 text-xl text-primary-foreground shadow-[0_0_30px_var(--glow)] transition hover:scale-105">
         JUGAR
       </button>
+      <nav className="flex gap-4 text-sm text-muted-foreground">
+        <Link to="/recursos" className="hover:text-foreground">Recursos de tienda</Link>
+        <Link to="/politica-de-privacidad" className="hover:text-foreground">Privacidad</Link>
+      </nav>
     </main>
   );
 }

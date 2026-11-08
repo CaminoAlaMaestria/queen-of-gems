@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Level rewards are QR codes encoding a JSON payload (app "dama-rush", piece "dama", gain, code) built in src/game/QrReward.tsx; keep the payload format stable because the Chess Club Manager app reads it.
+- Offline mode uses vite-plugin-pwa (generateSW, /sw.js) registered only via src/lib/register-sw.ts, which refuses dev/preview hosts; manifest is hand-written in public/manifest.webmanifest — keeps previews free of stale caches.

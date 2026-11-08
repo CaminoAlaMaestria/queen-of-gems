@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Dama Rush",
+  "short_name": "Dama Rush",
+  "description": "Arcade de ajedrez para dominar la Dama: movimientos, capturas, dobles amenazas, clavadas y defensa por oleadas.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#2a1638",
+  "theme_color": "#2a1638",
+  "categories": ["games", "education", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/phone-1.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Pantalla de inicio de Dama Rush" },
+    { "src": "/screenshots/phone-2.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Jugando en el Laberinto Botánico" },
+    { "src": "/screenshots/wide.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Dama Rush en escritorio" }
+  ]
+}
