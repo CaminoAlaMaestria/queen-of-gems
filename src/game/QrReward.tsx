@@ -39,10 +39,25 @@ export function QrReward({ level, compact }: { level: number; compact?: boolean 
     QRCode.toDataURL(text, { width: 320, margin: 2, errorCorrectionLevel: "M" }).then(setSrc);
   }, [text]);
 
+  const download = () => {
+    const a = document.createElement("a");
+    a.href = src;
+    a.download = `mejora-dama-nivel-${n}.png`;
+    a.click();
+  };
+
   const copy = async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    if (!src) return;
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1500); };
+    try {
+      if (typeof ClipboardItem === "undefined") throw new Error("no clipboard");
+      const blob = fetch(src).then((r) => r.blob());
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      done();
+    } catch {
+      download();
+      done();
+    }
   };
 
   return (
@@ -54,11 +69,10 @@ export function QrReward({ level, compact }: { level: number; compact?: boolean 
         Hasta +{GAIN[p.fuerza]} en Dama · Nivel {n}: {getLevel(level).name}
       </p>
       {src && <img src={src} alt={`QR mejora de Dama nivel ${n}`} className={`${compact ? "h-28 w-28" : "h-40 w-40"} rounded-md bg-foreground p-1`} />}
-      <p className="font-mono text-xs text-muted-foreground">{p.id}</p>
       <p className="text-[10px] text-muted-foreground">Escanéalo en Chess Club Manager (un solo uso)</p>
       <div className="flex gap-2">
         <button onClick={copy} className="rounded-full border border-border px-3 py-1 text-xs hover:bg-muted">
-          {copied ? "¡Copiado!" : "Copiar código"}
+          {copied ? "¡QR copiado!" : "Copiar QR"}
         </button>
         <a href={src} download={`mejora-dama-nivel-${n}.png`} className="rounded-full bg-primary px-3 py-1 text-xs text-primary-foreground">
           Descargar QR
