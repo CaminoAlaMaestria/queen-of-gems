@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.lovable.queen_of_gems.twa",
+      "sha256_cert_fingerprints": [
+        "CE:42:2C:BC:DD:1C:F4:1A:30:60:33:5B:87:2B:F1:FC:E1:09:4A:57:85:52:66:36:71:26:CB:73:B9:16:8D:0F",
+        "B1:1A:59:EB:B1:85:6A:8B:CA:02:0A:F2:E0:A5:31:5C:45:E9:28:A3:A9:56:00:B7:FC:12:88:C5:EF:10:E9:CC",
+        "31:7E:6D:B6:8E:4E:19:41:8A:62:51:75:17:C2:FE:AB:7D:05:DB:89:00:84:EE:E8:55:39:66:5E:4F:93:29:4D"
+      ]
+    }
+  }
+]
